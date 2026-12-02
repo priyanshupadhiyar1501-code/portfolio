@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#090909"/>
+  <polygon points="400,70 680,500 120,500" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+  <polygon points="400,150 600,460 200,460" fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1"/>
+  <text x="72" y="100" fill="#a3a3a3" font-family="monospace" font-size="14" letter-spacing="3">EVENT FLYER // 2026</text>
+  <text x="260" y="355" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="52" letter-spacing="6">ECHOES</text>
+  <text x="288" y="395" fill="#d4d4d4" font-family="monospace" font-size="15">TECH &amp; DESIGN FEST</text>
+</svg>

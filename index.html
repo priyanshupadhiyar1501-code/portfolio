@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priyanshu Padhiyar — Graphic Designer</title>
+  <meta name="description" content="Portfolio of Priyanshu Padhiyar — Graphic Designer crafting minimal visuals, photo retouching, and digital creatives with Canva & Snapseed." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient monochrome background for glass depth -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Glass Navigation -->
+  <header class="site-header">
+    <nav class="nav-glass container" aria-label="Primary Navigation">
+      <a href="#top" class="brand">
+        <span class="brand-mark">PP</span>
+        <span class="brand-text">Priyanshu Padhiyar</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div class="hero-glass reveal">
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>Open for Freelance &amp; Creative Projects</span>
+        </div>
+
+        <h1 class="hero-title">
+          Priyanshu<br />
+          <span class="title-outline">Padhiyar</span>
+        </h1>
+
+        <p class="hero-role font-mono">GRAPHIC DESIGNER // VISUAL CREATOR</p>
+
+        <p class="hero-bio" id="heroBio">
+          Crafting clean visual stories, bold social creatives, and atmospheric photo edits. Blending creative design instincts with structured problem-solving from computer science and data science.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-primary">Explore Selected Work</a>
+          <a href="#contact" class="btn btn-glass">Let's Collaborate</a>
+        </div>
+
+        <div class="hero-meta">
+          <div class="meta-item">
+            <span class="meta-label font-mono">PRIMARY TOOLS</span>
+            <span class="meta-value">Canva &bull; Snapseed</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label font-mono">DISCIPLINE</span>
+            <span class="meta-value">Visuals, Posters &amp; Retouching</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label font-mono">BACKGROUND</span>
+            <span class="meta-value">B.Tech CSE &bull; BITS DS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work Section -->
+    <section id="work" class="section container">
+      <div class="section-header reveal">
+        <div>
+          <p class="section-kicker font-mono">01 / PORTFOLIO</p>
+          <h2 class="section-title">Selected Works</h2>
+        </div>
+
+        <div class="filter-bar glass-pill" role="tablist" aria-label="Filter projects by category">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter-btn" data-filter="photography" role="tab" aria-selected="false">Photography</button>
+          <button class="filter-btn" data-filter="retouch" role="tab" aria-selected="false">Photo Edits</button>
+          <button class="filter-btn" data-filter="posters" role="tab" aria-selected="false">Posters</button>
+          <button class="filter-btn" data-filter="social" role="tab" aria-selected="false">Social Media</button>
+          <button class="filter-btn" data-filter="branding" role="tab" aria-selected="false">Branding</button>
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Populated dynamically from data.js -->
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section container">
+      <div class="section-header reveal">
+        <div>
+          <p class="section-kicker font-mono">02 / PROFILE</p>
+          <h2 class="section-title">About Me</h2>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <article class="glass-card about-main reveal">
+          <h3>Minimal aesthetics, intentional storytelling.</h3>
+          <p>
+            I'm <strong>Priyanshu Padhiyar</strong>, an emerging Graphic Designer passionate about clean layouts, high-contrast monochrome compositions, and eye-catching digital visuals.
+          </p>
+          <p>
+            Alongside pursuing my <strong>B.Tech in Computer Science &amp; Engineering</strong> and an ongoing <strong>Data Science program at BITS</strong>, I explore visual design through <strong>Canva</strong> and mood-driven photo enhancement through <strong>Snapseed</strong>—turning everyday ideas and photographs into crisp, memorable graphics.
+          </p>
+        </article>
+
+        <aside class="glass-card about-highlights reveal">
+          <div class="stat-block">
+            <span class="stat-label font-mono">EXPERIENCE LEVEL</span>
+            <span class="stat-value">Emerging / Beginner</span>
+            <p class="stat-note">Eager to learn, iterate fast, and deliver clean visual work for creators, events, and brands.</p>
+          </div>
+          <div class="divider"></div>
+          <div class="stat-block">
+            <span class="stat-label font-mono">DESIGN FOCUS</span>
+            <ul class="focus-list">
+              <li>Social Media Creatives &amp; Carousels</li>
+              <li>Minimalist Posters &amp; Event Flyers</li>
+              <li>Color Grading &amp; Photo Retouching</li>
+              <li>Clean Visual Presentations</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Tools & Capabilities Section -->
+    <section id="tools" class="section container">
+      <div class="section-header reveal">
+        <div>
+          <p class="section-kicker font-mono">03 / WORKFLOW</p>
+          <h2 class="section-title">Tools &amp; Craft</h2>
+        </div>
+      </div>
+
+      <div class="tools-grid">
+        <article class="glass-card tool-card reveal">
+          <div class="tool-top">
+            <span class="tool-index font-mono">01</span>
+            <span class="tool-badge font-mono">LAYOUT &amp; DESIGN</span>
+          </div>
+          <h3>Canva</h3>
+          <p>
+            Designing structured social media posts, promotional posters, brand templates, and clean editorial layouts with balanced typography and visual hierarchy.
+          </p>
+          <div class="tag-row">
+            <span>Posters</span>
+            <span>Typography</span>
+            <span>Social Kits</span>
+            <span>Decks</span>
+          </div>
+        </article>
+
+        <article class="glass-card tool-card reveal">
+          <div class="tool-top">
+            <span class="tool-index font-mono">02</span>
+            <span class="tool-badge font-mono">PHOTO &amp; TONE</span>
+          </div>
+          <h3>Snapseed</h3>
+          <p>
+            Precision photo retouching, selective contrast control, monochrome film grading, and mood enhancement to give raw photography a sharp editorial finish.
+          </p>
+          <div class="tag-row">
+            <span>Color Grading</span>
+            <span>B&amp;W Contrast</span>
+            <span>Retouching</span>
+            <span>Mood Edits</span>
+          </div>
+        </article>
+
+        <article class="glass-card tool-card reveal">
+          <div class="tool-top">
+            <span class="tool-index font-mono">03</span>
+            <span class="tool-badge font-mono">THINKING</span>
+          </div>
+          <h3>Visual Systems</h3>
+          <p>
+            Applying analytical clarity from tech &amp; data studies to organize visual information cleanly—making every frame readable, balanced, and purposeful.
+          </p>
+          <div class="tag-row">
+            <span>Grid Systems</span>
+            <span>Hierarchy</span>
+            <span>Minimalism</span>
+            <span>Storytelling</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section container">
+      <div class="section-header reveal">
+        <div>
+          <p class="section-kicker font-mono">04 / ACADEMICS</p>
+          <h2 class="section-title">Education</h2>
+        </div>
+      </div>
+
+      <div class="edu-grid">
+        <article class="glass-card edu-card reveal">
+          <div class="edu-header">
+            <span class="edu-tag font-mono">UNDERGRADUATE</span>
+            <span class="edu-status font-mono">CSE</span>
+          </div>
+          <h3>B.Tech in Computer Science &amp; Engineering</h3>
+          <p>
+            Building a strong technical foundation in computing, logic, and digital systems while actively exploring visual design and creative media.
+          </p>
+        </article>
+
+        <article class="glass-card edu-card reveal">
+          <div class="edu-header">
+            <span class="edu-tag font-mono">CERTIFICATION / DEGREE TRACK</span>
+            <span class="edu-status status-live font-mono">ONGOING</span>
+          </div>
+          <h3>Data Science Course — BITS</h3>
+          <p>
+            Currently pursuing Data Science coursework from BITS—developing analytical thinking, structured visual communication, and data-informed clarity.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section container">
+      <div class="glass-card contact-wrapper reveal">
+        <div class="contact-info">
+          <p class="section-kicker font-mono">05 / CONNECT</p>
+          <h2 class="section-title">Let's Create Something Clean.</h2>
+          <p class="contact-lead">
+            Have a poster, social media visual, or photo edit in mind? Reach out using the form or connect directly via the links below.
+          </p>
+
+          <p class="contact-direct font-mono hidden" id="contactEmailDisplay"></p>
+
+          <!-- Social Links populated from cloud profile (or data.js fallback) -->
+          <div class="social-links" id="socialLinks"></div>
+        </div>
+
+        <!-- Netlify Forms ready -->
+        <form
+          class="contact-form"
+          name="contact"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          id="contactForm"
+        >
+          <input type="hidden" name="form-name" value="contact" />
+          <p class="hidden-honeypot">
+            <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+          </p>
+
+          <div class="form-group">
+            <label for="name" class="font-mono">YOUR NAME</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email" class="font-mono">EMAIL ADDRESS</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="message" class="font-mono">PROJECT DETAILS</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell me about the design you need..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+          <p class="form-feedback font-mono" id="formFeedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <div class="footer-glass">
+      <p class="font-mono">&copy; <span id="year"></span> Priyanshu Padhiyar &bull; Graphic Designer</p>
+      <div class="footer-actions">
+        <button type="button" class="footer-admin-btn font-mono" id="openAdminBtn">ADMIN STUDIO</button>
+        <a href="#top" class="back-top font-mono">BACK TO TOP &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Inspecting Designs -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-panel glass-card">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+      <div class="lightbox-media">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <div class="lightbox-details">
+        <span class="font-mono lightbox-category" id="lightboxCategory"></span>
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+        <div class="lightbox-meta font-mono" id="lightboxTools"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin-Only Upload Studio Modal -->
+  <div class="lightbox" id="adminModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="lightbox-backdrop" id="adminBackdrop"></div>
+    <div class="admin-panel glass-card">
+      <button class="lightbox-close" id="adminClose" aria-label="Close Admin Studio">&times;</button>
+
+      <div class="admin-header">
+        <p class="section-kicker font-mono">ADMIN ONLY // NETLIFY CLOUD STORAGE</p>
+        <h3 id="adminModalTitle">Creator Upload Studio</h3>
+      </div>
+
+      <!-- First-Time Setup: Let Priyanshu create his own password -->
+      <form id="adminSetupView" class="admin-auth-form hidden">
+        <p class="admin-subtitle">
+          First-time setup: Create your own Admin Password. Only you will be able to upload or delete works with this password.
+        </p>
+        <div class="form-group">
+          <label for="setupPasswordInput" class="font-mono">CREATE PASSWORD (MIN 6 CHARS)</label>
+          <input type="password" id="setupPasswordInput" minlength="6" placeholder="Choose a strong password" autocomplete="new-password" required />
+        </div>
+        <div class="form-group">
+          <label for="setupConfirmInput" class="font-mono">CONFIRM PASSWORD</label>
+          <input type="password" id="setupConfirmInput" minlength="6" placeholder="Re-enter your password" autocomplete="new-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="adminSetupBtn">Set Admin Password &amp; Unlock</button>
+        <p class="form-feedback font-mono" id="adminSetupFeedback" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- Step 1: Passcode Gate -->
+      <form id="adminAuthView" class="admin-auth-form">
+        <p class="admin-subtitle">
+          Enter your admin password to upload, save, or manage public portfolio photography.
+        </p>
+        <div class="form-group">
+          <label for="adminPasscodeInput" class="font-mono">ADMIN PASSWORD</label>
+          <input type="password" id="adminPasscodeInput" placeholder="Enter admin password" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="adminUnlockBtn">Unlock Studio</button>
+        <p class="form-feedback font-mono" id="adminAuthFeedback" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- Step 2: Unlocked Upload & Manage View -->
+      <div id="adminStudioView" class="admin-studio-view hidden">
+        <div class="admin-toolbar">
+          <label class="toggle-row font-mono">
+            <input type="checkbox" id="toggleSamplesCheckbox" />
+            <span>Keep demo placeholder cards visible</span>
+          </label>
+          <button type="button" class="btn-link font-mono" id="adminLogoutBtn">Lock Studio</button>
+        </div>
+
+        <form id="uploadWorkForm" class="upload-form">
+          <label class="upload-dropzone" id="uploadDropzone" for="workFileInput">
+            <input type="file" id="workFileInput" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
+            <img id="uploadPreviewImg" class="upload-preview hidden" alt="Selected upload preview" />
+            <div class="upload-drop-text" id="uploadDropText">
+              <span class="font-mono">CLICK OR DROP PHOTOGRAPH HERE</span>
+              <small>JPG, PNG, WebP (auto-optimized before upload)</small>
+            </div>
+          </label>
+          <p class="upload-file-meta font-mono" id="uploadFileMeta"></p>
+
+          <div class="upload-fields">
+            <div class="form-group">
+              <label for="workTitleInput" class="font-mono">TITLE</label>
+              <input type="text" id="workTitleInput" maxlength="100" placeholder="e.g., Monsoon Monochrome" required />
+            </div>
+
+            <div class="upload-row">
+              <div class="form-group">
+                <label for="workCategoryInput" class="font-mono">CATEGORY</label>
+                <select id="workCategoryInput">
+                  <option value="photography">Photography</option>
+                  <option value="retouch">Photo Edits</option>
+                  <option value="posters">Posters</option>
+                  <option value="social">Social Media</option>
+                  <option value="branding">Branding</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="workToolsInput" class="font-mono">TOOLS / CAMERA</label>
+                <input type="text" id="workToolsInput" maxlength="80" placeholder="e.g., Snapseed • Shot on Phone" value="Snapseed" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="workDescInput" class="font-mono">DETAILS / STORY</label>
+              <textarea id="workDescInput" rows="3" maxlength="500" placeholder="Little details about the shot, lighting, or edit..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="uploadSubmitBtn">Save &amp; Publish to Portfolio</button>
+            <p class="form-feedback font-mono" id="uploadFeedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <div class="admin-manage-section">
+          <h4 class="font-mono">PUBLISHED CLOUD WORKS</h4>
+          <div class="admin-works-list" id="adminWorksList"></div>
+        </div>
+
+        <details class="admin-password-box" id="profileSettingsBox">
+          <summary class="font-mono">PROFILE, EMAIL &amp; SOCIAL LINKS</summary>
+          <form id="profileSettingsForm" class="change-password-form">
+            <div class="upload-row">
+              <div class="form-group">
+                <label for="profileEmailInput" class="font-mono">EMAIL ADDRESS</label>
+                <input type="email" id="profileEmailInput" placeholder="priyanshu@gmail.com" />
+              </div>
+              <div class="form-group">
+                <label for="profileWhatsappInput" class="font-mono">WHATSAPP / PHONE (OPTIONAL)</label>
+                <input type="text" id="profileWhatsappInput" placeholder="e.g., +919876543210" />
+              </div>
+            </div>
+
+            <div class="upload-row">
+              <div class="form-group">
+                <label for="profileInstagramInput" class="font-mono">INSTAGRAM URL</label>
+                <input type="text" id="profileInstagramInput" placeholder="https://instagram.com/..." />
+              </div>
+              <div class="form-group">
+                <label for="profileGithubInput" class="font-mono">GITHUB URL</label>
+                <input type="text" id="profileGithubInput" placeholder="https://github.com/..." />
+              </div>
+            </div>
+
+            <div class="upload-row">
+              <div class="form-group">
+                <label for="profileLinkedinInput" class="font-mono">LINKEDIN URL</label>
+                <input type="text" id="profileLinkedinInput" placeholder="https://linkedin.com/in/..." />
+              </div>
+              <div class="form-group">
+                <label for="profileBehanceInput" class="font-mono">BEHANCE / PORTFOLIO URL (OPTIONAL)</label>
+                <input type="text" id="profileBehanceInput" placeholder="https://behance.net/..." />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="profileBioInput" class="font-mono">HERO BIO (OPTIONAL)</label>
+              <textarea id="profileBioInput" rows="2" maxlength="400" placeholder="Leave blank to keep the default bio"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="saveProfileBtn">Save Contact &amp; Profile</button>
+            <p class="form-feedback font-mono" id="profileSettingsFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </details>
+
+        <details class="admin-password-box" id="changePasswordBox">
+          <summary class="font-mono">CHANGE ADMIN PASSWORD</summary>
+          <form id="changePasswordForm" class="change-password-form">
+            <div class="form-group">
+              <label for="newAdminPasswordInput" class="font-mono">NEW PASSWORD (MIN 6 CHARS)</label>
+              <input type="password" id="newAdminPasswordInput" minlength="6" placeholder="Enter new password" autocomplete="new-password" required />
+            </div>
+            <button type="submit" class="btn btn-glass btn-full">Update Password</button>
+            <p class="form-feedback font-mono" id="changePasswordFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

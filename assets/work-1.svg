@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d0d0d"/>
+      <stop offset="100%" stop-color="#1d1d1d"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.7" cy="0.3" r="0.6">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg1)"/>
+  <rect width="800" height="600" fill="url(#glow1)"/>
+  <circle cx="400" cy="300" r="170" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5"/>
+  <circle cx="400" cy="300" r="110" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="64" y="100" fill="#a3a3a3" font-family="monospace" font-size="16" letter-spacing="4">SERIES // 01</text>
+  <text x="64" y="455" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="64" letter-spacing="-2">MONO</text>
+  <text x="64" y="515" fill="none" stroke="#ffffff" stroke-width="1.5" font-family="sans-serif" font-weight="800" font-size="64" letter-spacing="-2">FORM</text>
+  <text x="530" y="515" fill="#a3a3a3" font-family="monospace" font-size="14">POSTER DESIGN</text>
+</svg>

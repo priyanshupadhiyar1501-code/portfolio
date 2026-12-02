@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#0c0c0c"/>
+  <rect x="90" y="80" width="620" height="440" rx="28" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.22"/>
+  <text x="140" y="190" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="72" letter-spacing="-3">STUDIO</text>
+  <text x="140" y="265" fill="#ffffff" fill-opacity="0.35" font-family="sans-serif" font-weight="800" font-size="72" letter-spacing="-3">IDENTITY</text>
+  <line x1="140" y1="315" x2="660" y2="315" stroke="#ffffff" stroke-opacity="0.2"/>
+  <rect x="140" y="355" width="90" height="90" rx="18" fill="#ffffff"/>
+  <rect x="255" y="355" width="90" height="90" rx="18" fill="#737373"/>
+  <rect x="370" y="355" width="90" height="90" rx="18" fill="#262626" stroke="#ffffff" stroke-opacity="0.3"/>
+  <text x="495" y="395" fill="#ffffff" font-family="monospace" font-size="15">BRAND SYSTEM</text>
+  <text x="495" y="422" fill="#a3a3a3" font-family="monospace" font-size="13">MINIMAL B&amp;W PALETTE</text>
+</svg>
