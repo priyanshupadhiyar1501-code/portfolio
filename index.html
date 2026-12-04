@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <!-- Subtle ambient monochrome background for glass depth -->
@@ -256,23 +256,11 @@
 
           <p class="contact-direct font-mono hidden" id="contactEmailDisplay"></p>
 
-          <!-- Social Links populated from cloud profile (or data.js fallback) -->
+          <!-- Social Links populated from studio profile or data.js -->
           <div class="social-links" id="socialLinks"></div>
         </div>
 
-        <!-- Netlify Forms ready -->
-        <form
-          class="contact-form"
-          name="contact"
-          method="POST"
-          data-netlify="true"
-          netlify-honeypot="bot-field"
-          id="contactForm"
-        >
-          <input type="hidden" name="form-name" value="contact" />
-          <p class="hidden-honeypot">
-            <label>Don't fill this out if you're human: <input name="bot-field" /></label>
-          </p>
+        <form class="contact-form" id="contactForm">
 
           <div class="form-group">
             <label for="name" class="font-mono">YOUR NAME</label>
@@ -330,7 +318,7 @@
       <button class="lightbox-close" id="adminClose" aria-label="Close Admin Studio">&times;</button>
 
       <div class="admin-header">
-        <p class="section-kicker font-mono">ADMIN ONLY // NETLIFY CLOUD STORAGE</p>
+        <p class="section-kicker font-mono">ADMIN ONLY // PORTFOLIO STUDIO</p>
         <h3 id="adminModalTitle">Creator Upload Studio</h3>
       </div>
 
@@ -367,10 +355,7 @@
       <!-- Step 2: Unlocked Upload & Manage View -->
       <div id="adminStudioView" class="admin-studio-view hidden">
         <div class="admin-toolbar">
-          <label class="toggle-row font-mono">
-            <input type="checkbox" id="toggleSamplesCheckbox" />
-            <span>Keep demo placeholder cards visible</span>
-          </label>
+          <button type="button" class="btn-link font-mono" id="exportDataBtn">Download data.js (Global)</button>
           <button type="button" class="btn-link font-mono" id="adminLogoutBtn">Lock Studio</button>
         </div>
 
@@ -420,7 +405,7 @@
         </form>
 
         <div class="admin-manage-section">
-          <h4 class="font-mono">PUBLISHED CLOUD WORKS</h4>
+          <h4 class="font-mono">ADDED PORTFOLIO WORKS</h4>
           <div class="admin-works-list" id="adminWorksList"></div>
         </div>
 
@@ -485,7 +470,7 @@
     </div>
   </div>
 
-  <script src="data.js"></script>
-  <script src="script.js"></script>
+  <script src="data.js?v=4"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

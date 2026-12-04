@@ -1,15 +1,52 @@
 document.addEventListener("DOMContentLoaded", () => {
   const staticData = window.PORTFOLIO_DATA || { works: [], socialLinks: [] };
-  const API_BASE = "/api/works";
-  const SESSION_KEY = "priyanshu_admin_passcode";
+  const STORAGE_KEY = "priyanshu_portfolio_studio_v1";
+  const SESSION_KEY = "priyanshu_admin_unlocked";
+  const DEFAULT_PASSCODE_HASH = "9536126f836c5a092b3ad4bf2222e8eee8fa6134c72b37c0f2e5d16b6216965d";
+
+  const CATEGORY_LABELS = {
+    photography: "Photography",
+    retouch: "Photo Edit",
+    posters: "Poster Design",
+    social: "Social Media",
+    branding: "Branding"
+  };
 
   let cloudWorks = [];
   let cloudProfile = null;
   let showSamples = true;
   let activeFilter = "all";
-  let adminPasscode = sessionStorage.getItem(SESSION_KEY) || "";
-  let authMode = "blob";
+  let isAdminUnlocked = sessionStorage.getItem(SESSION_KEY) === "1";
   let preparedImage = null; // { mimeType, base64, previewUrl, byteSize }
+
+  async function sha256Hex(text) {
+    if (window.crypto && window.crypto.subtle) {
+      const data = new TextEncoder().encode(text);
+      const hashBuf = await window.crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(hashBuf))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+    return text;
+  }
+
+  function readStudioStorage() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function writeStudioStorage(partial) {
+    const current = readStudioStorage();
+    const next = { ...current, ...partial };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    return next;
+  }
 
   const DEFAULT_BIO =
     "Crafting clean visual stories, bold social creatives, and atmospheric photo edits. Blending creative design instincts with structured problem-solving from computer science and data science.";
@@ -80,6 +117,44 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     linksToRender.forEach((item) => {
+      if (Array.isArray(item.options) && item.options.length > 0) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "social-dropdown";
+
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className = "social-chip social-chip--dropdown";
+        toggleBtn.setAttribute("aria-expanded", "false");
+        toggleBtn.setAttribute("aria-haspopup", "true");
+        toggleBtn.textContent = item.label + " ▾";
+
+        const menu = document.createElement("div");
+        menu.className = "social-dropdown-menu";
+        menu.setAttribute("role", "menu");
+
+        item.options.forEach((opt) => {
+          const optLink = document.createElement("a");
+          optLink.className = "social-dropdown-item";
+          optLink.setAttribute("role", "menuitem");
+          optLink.href = opt.href;
+          optLink.target = "_blank";
+          optLink.rel = "noopener noreferrer";
+          optLink.textContent = opt.label + " ↗";
+          menu.appendChild(optLink);
+        });
+
+        toggleBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const isOpen = wrapper.classList.toggle("is-open");
+          toggleBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        wrapper.appendChild(toggleBtn);
+        wrapper.appendChild(menu);
+        socialContainer.appendChild(wrapper);
+        return;
+      }
+
       const a = document.createElement("a");
       a.className = "social-chip";
       a.href = item.href;
@@ -91,6 +166,26 @@ document.addEventListener("DOMContentLoaded", () => {
       socialContainer.appendChild(a);
     });
   }
+
+  document.addEventListener("click", (e) => {
+    document.querySelectorAll(".social-dropdown.is-open").forEach((el) => {
+      if (!el.contains(e.target)) {
+        el.classList.remove("is-open");
+        const btn = el.querySelector(".social-chip--dropdown");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      }
+    });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      document.querySelectorAll(".social-dropdown.is-open").forEach((el) => {
+        el.classList.remove("is-open");
+        const btn = el.querySelector(".social-chip--dropdown");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      });
+    }
+  });
 
   renderProfileAndLinks();
 
@@ -119,7 +214,9 @@ document.addEventListener("DOMContentLoaded", () => {
       empty.className = "glass-card";
       empty.style.gridColumn = "1 / -1";
       empty.style.textAlign = "center";
-      empty.innerHTML = `<p class="font-mono" style="color: var(--text-secondary);">No works in this category yet.</p>`;
+      empty.innerHTML = `<p class="font-mono" style="color: var(--text-secondary);">${
+        allWorks.length === 0 ? "No works uploaded yet." : "No works in this category yet."
+      }</p>`;
       galleryGrid.appendChild(empty);
       return;
     }
@@ -185,20 +282,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  async function loadCloudWorks() {
-    try {
-      const res = await fetch(`${API_BASE}?action=list`, { cache: "no-store" });
-      if (!res.ok) throw new Error("Backend unavailable");
-      const payload = await res.json();
-      cloudWorks = Array.isArray(payload.works) ? payload.works : [];
-      cloudProfile = payload.profile || null;
-      showSamples = payload.showSamples !== false;
-    } catch {
-      // Graceful fallback to local sample works when opened locally without Netlify
-      cloudWorks = [];
-      cloudProfile = null;
-      showSamples = true;
-    }
+  function loadStudioState() {
+    const stored = readStudioStorage();
+    cloudWorks = Array.isArray(stored.works) ? stored.works : [];
+    cloudProfile = stored.profile && typeof stored.profile === "object" ? stored.profile : null;
+    showSamples = stored.showSamples !== false;
     renderProfileAndLinks();
     renderGallery(activeFilter);
     renderAdminWorksList();
@@ -254,7 +342,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const adminStudioView = document.getElementById("adminStudioView");
   const adminLogoutBtn = document.getElementById("adminLogoutBtn");
-  const toggleSamplesCheckbox = document.getElementById("toggleSamplesCheckbox");
+  const exportDataBtn = document.getElementById("exportDataBtn");
   const adminWorksList = document.getElementById("adminWorksList");
   const changePasswordBox = document.getElementById("changePasswordBox");
   const changePasswordForm = document.getElementById("changePasswordForm");
@@ -297,54 +385,25 @@ document.addEventListener("DOMContentLoaded", () => {
   const uploadFeedback = document.getElementById("uploadFeedback");
 
   function showAdminView(viewName) {
-    adminSetupView.classList.toggle("hidden", viewName !== "setup");
+    if (adminSetupView) adminSetupView.classList.add("hidden");
     adminAuthView.classList.toggle("hidden", viewName !== "auth");
     adminStudioView.classList.toggle("hidden", viewName !== "studio");
     if (viewName === "studio") {
-      toggleSamplesCheckbox.checked = showSamples;
-      changePasswordBox.classList.toggle("hidden", authMode === "env");
+      changePasswordBox.classList.remove("hidden");
       populateProfileForm();
       renderAdminWorksList();
     }
   }
 
-  async function openAdminModal() {
+  function openAdminModal() {
     if (!adminModal) return;
     adminModal.classList.add("open");
     adminModal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     adminAuthFeedback.textContent = "";
-    adminSetupFeedback.textContent = "";
+    if (adminSetupFeedback) adminSetupFeedback.textContent = "";
 
-    try {
-      const statusRes = await fetch(`${API_BASE}?action=auth-status`, { cache: "no-store" });
-      if (!statusRes.ok) throw new Error("Deploy on Netlify to enable Admin Studio.");
-      const status = await statusRes.json();
-      authMode = status.mode || "blob";
-
-      if (!status.configured) {
-        showAdminView("setup");
-        return;
-      }
-
-      if (adminPasscode) {
-        const verifyRes = await fetch(`${API_BASE}?action=verify`, {
-          method: "POST",
-          headers: { "x-admin-passcode": adminPasscode }
-        });
-        if (verifyRes.ok) {
-          showAdminView("studio");
-          return;
-        }
-        adminPasscode = "";
-        sessionStorage.removeItem(SESSION_KEY);
-      }
-
-      showAdminView("auth");
-    } catch {
-      showAdminView("auth");
-      adminAuthFeedback.textContent = "Admin Studio requires Netlify deployment (Functions + Blobs).";
-    }
+    showAdminView(isAdminUnlocked ? "studio" : "auth");
   }
 
   function closeAdminModal() {
@@ -419,36 +478,26 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!entered) return;
 
       adminAuthFeedback.textContent = "Verifying...";
-      try {
-        const res = await fetch(`${API_BASE}?action=verify`, {
-          method: "POST",
-          headers: { "x-admin-passcode": entered }
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          if (data.needsSetup) {
-            showAdminView("setup");
-            return;
-          }
-          adminAuthFeedback.textContent = data.error || "Incorrect password.";
-          return;
-        }
+      const stored = readStudioStorage();
+      const expectedHash = stored.passcodeHash || DEFAULT_PASSCODE_HASH;
+      const enteredHash = await sha256Hex(entered);
 
-        adminPasscode = entered;
-        authMode = data.mode || "blob";
-        sessionStorage.setItem(SESSION_KEY, entered);
-        adminPasscodeInput.value = "";
-        adminAuthFeedback.textContent = "";
-        showAdminView("studio");
-      } catch {
-        adminAuthFeedback.textContent = "Admin Studio is only active when deployed on Netlify.";
+      if (enteredHash !== expectedHash) {
+        adminAuthFeedback.textContent = "Incorrect admin password.";
+        return;
       }
+
+      isAdminUnlocked = true;
+      sessionStorage.setItem(SESSION_KEY, "1");
+      adminPasscodeInput.value = "";
+      adminAuthFeedback.textContent = "";
+      showAdminView("studio");
     });
   }
 
   if (adminLogoutBtn) {
     adminLogoutBtn.addEventListener("click", () => {
-      adminPasscode = "";
+      isAdminUnlocked = false;
       sessionStorage.removeItem(SESSION_KEY);
       showAdminView("auth");
     });
@@ -456,44 +505,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Save Profile, Email & Social Links
   if (profileSettingsForm) {
-    profileSettingsForm.addEventListener("submit", async (e) => {
+    profileSettingsForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      profileSettingsFeedback.textContent = "Saving contact & profile...";
-
-      try {
-        const res = await fetch(`${API_BASE}?action=profile`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-admin-passcode": adminPasscode
-          },
-          body: JSON.stringify({
-            email: profileEmailInput.value.trim(),
-            whatsapp: profileWhatsappInput.value.trim(),
-            instagram: profileInstagramInput.value.trim(),
-            github: profileGithubInput.value.trim(),
-            linkedin: profileLinkedinInput.value.trim(),
-            behance: profileBehanceInput.value.trim(),
-            bio: profileBioInput.value.trim()
-          })
-        });
-
-        const data = await res.json();
-        if (!res.ok) {
-          profileSettingsFeedback.textContent = data.error || "Could not save profile.";
-          return;
-        }
-
-        cloudProfile = data.profile;
-        renderProfileAndLinks();
-        profileSettingsFeedback.textContent = "Saved! Your email & links are now live for everyone.";
-      } catch {
-        profileSettingsFeedback.textContent = "Error saving profile.";
-      }
+      const nextProfile = {
+        email: profileEmailInput.value.trim(),
+        whatsapp: profileWhatsappInput.value.trim(),
+        instagram: profileInstagramInput.value.trim(),
+        github: profileGithubInput.value.trim(),
+        linkedin: profileLinkedinInput.value.trim(),
+        behance: profileBehanceInput.value.trim(),
+        bio: profileBioInput.value.trim()
+      };
+      const hasAnyValue = Object.values(nextProfile).some(Boolean);
+      cloudProfile = hasAnyValue ? nextProfile : null;
+      writeStudioStorage({ profile: cloudProfile });
+      renderProfileAndLinks();
+      profileSettingsFeedback.textContent = "Saved in this browser!";
     });
   }
 
-  // Change Password (Blob mode)
+  // Change Password
   if (changePasswordForm) {
     changePasswordForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -503,50 +534,32 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      changePasswordFeedback.textContent = "Updating password...";
-      try {
-        const res = await fetch(`${API_BASE}?action=change-password`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-admin-passcode": adminPasscode
-          },
-          body: JSON.stringify({ newPassword })
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          changePasswordFeedback.textContent = data.error || "Failed to update password.";
-          return;
-        }
-        adminPasscode = newPassword;
-        sessionStorage.setItem(SESSION_KEY, newPassword);
-        newAdminPasswordInput.value = "";
-        changePasswordFeedback.textContent = "Password updated successfully.";
-      } catch {
-        changePasswordFeedback.textContent = "Error updating password.";
-      }
+      const newHash = await sha256Hex(newPassword);
+      writeStudioStorage({ passcodeHash: newHash });
+      newAdminPasswordInput.value = "";
+      changePasswordFeedback.textContent = "Password updated for this browser.";
     });
   }
 
-  // Toggle demo sample visibility
-  if (toggleSamplesCheckbox) {
-    toggleSamplesCheckbox.addEventListener("change", async () => {
-      const desired = toggleSamplesCheckbox.checked;
-      try {
-        const res = await fetch(`${API_BASE}?action=settings`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-admin-passcode": adminPasscode
-          },
-          body: JSON.stringify({ showSamples: desired })
-        });
-        if (res.ok) {
-          showSamples = desired;
-          renderGallery(activeFilter);
-        }
-      } catch {
-        toggleSamplesCheckbox.checked = showSamples;
+  // Download data.js for global static publishing
+  if (exportDataBtn) {
+    exportDataBtn.addEventListener("click", () => {
+      const payload = {
+        works: getVisibleWorks(),
+        socialLinks: staticData.socialLinks || []
+      };
+      const fileContent = `/**\n * Priyanshu Padhiyar — Portfolio Data Configuration\n */\n\nwindow.PORTFOLIO_DATA = ${JSON.stringify(payload, null, 2)};\n`;
+      const blob = new Blob([fileContent], { type: "application/javascript" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "data.js";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      if (uploadFeedback) {
+        uploadFeedback.textContent = "Downloaded data.js! Replace data.js in your project and redeploy to show works globally.";
       }
     });
   }
@@ -647,7 +660,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Publish Upload Form
   if (uploadWorkForm) {
-    uploadWorkForm.addEventListener("submit", async (e) => {
+    uploadWorkForm.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!preparedImage) {
         uploadFeedback.textContent = "Please select a photo first.";
@@ -655,34 +668,20 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       uploadSubmitBtn.disabled = true;
-      uploadFeedback.textContent = "Uploading to Netlify cloud...";
-
       try {
-        const res = await fetch(`${API_BASE}?action=upload`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "x-admin-passcode": adminPasscode
-          },
-          body: JSON.stringify({
-            title: workTitleInput.value.trim(),
-            category: workCategoryInput.value,
-            tools: workToolsInput.value.trim(),
-            description: workDescInput.value.trim(),
-            mimeType: preparedImage.mimeType,
-            imageBase64: preparedImage.base64
-          })
-        });
+        const category = workCategoryInput.value;
+        const newWork = {
+          id: `work-${Date.now()}`,
+          title: workTitleInput.value.trim(),
+          category,
+          categoryLabel: CATEGORY_LABELS[category] || "Portfolio",
+          tools: workToolsInput.value.trim() || "Snapseed",
+          description: workDescInput.value.trim(),
+          image: preparedImage.previewUrl
+        };
 
-        const data = await res.json();
-        if (!res.ok) {
-          uploadFeedback.textContent = data.error || "Upload failed.";
-          return;
-        }
-
-        cloudWorks = [data.work, ...cloudWorks];
-        showSamples = data.showSamples;
-        toggleSamplesCheckbox.checked = showSamples;
+        cloudWorks = [newWork, ...cloudWorks];
+        writeStudioStorage({ works: cloudWorks, showSamples });
         renderGallery(activeFilter);
         renderAdminWorksList();
 
@@ -693,9 +692,9 @@ document.addEventListener("DOMContentLoaded", () => {
         uploadPreviewImg.classList.add("hidden");
         uploadDropText.classList.remove("hidden");
         uploadFileMeta.textContent = "";
-        uploadFeedback.textContent = "Published! Anyone opening the portfolio can see it now.";
+        uploadFeedback.textContent = "Saved to your browser portfolio!";
       } catch {
-        uploadFeedback.textContent = "Upload failed. Check your connection and try again.";
+        uploadFeedback.textContent = "Could not save (browser storage limit reached). Try a smaller image.";
       } finally {
         uploadSubmitBtn.disabled = false;
       }
@@ -711,7 +710,7 @@ document.addEventListener("DOMContentLoaded", () => {
       empty.className = "font-mono";
       empty.style.fontSize = "0.78rem";
       empty.style.color = "var(--text-muted)";
-      empty.textContent = "No cloud works uploaded yet.";
+      empty.textContent = "No custom works added yet.";
       adminWorksList.appendChild(empty);
       return;
     }
@@ -744,29 +743,11 @@ document.addEventListener("DOMContentLoaded", () => {
       delBtn.type = "button";
       delBtn.className = "btn-delete-item font-mono";
       delBtn.textContent = "Delete";
-      delBtn.addEventListener("click", async () => {
-        delBtn.disabled = true;
-        delBtn.textContent = "...";
-        try {
-          const res = await fetch(`${API_BASE}?action=delete&id=${encodeURIComponent(work.id)}`, {
-            method: "DELETE",
-            headers: { "x-admin-passcode": adminPasscode }
-          });
-          const data = await res.json();
-          if (res.ok) {
-            cloudWorks = cloudWorks.filter((item) => item.id !== work.id);
-            showSamples = data.showSamples;
-            toggleSamplesCheckbox.checked = showSamples;
-            renderGallery(activeFilter);
-            renderAdminWorksList();
-          } else {
-            delBtn.disabled = false;
-            delBtn.textContent = "Delete";
-          }
-        } catch {
-          delBtn.disabled = false;
-          delBtn.textContent = "Delete";
-        }
+      delBtn.addEventListener("click", () => {
+        cloudWorks = cloudWorks.filter((item) => item.id !== work.id);
+        writeStudioStorage({ works: cloudWorks });
+        renderGallery(activeFilter);
+        renderAdminWorksList();
       });
 
       row.append(left, delBtn);
@@ -793,35 +774,27 @@ document.addEventListener("DOMContentLoaded", () => {
     revealEls.forEach((el) => el.classList.add("visible"));
   }
 
-  // Netlify AJAX Contact Form Handling
+  // Universal Static Contact Form Handling (works on any host via mailto)
   const contactForm = document.getElementById("contactForm");
   const formFeedback = document.getElementById("formFeedback");
 
   if (contactForm && formFeedback) {
-    contactForm.addEventListener("submit", async (e) => {
+    contactForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      formFeedback.textContent = "Sending message...";
+      const name = document.getElementById("name")?.value.trim() || "";
+      const email = document.getElementById("email")?.value.trim() || "";
+      const message = document.getElementById("message")?.value.trim() || "";
+      const targetEmail = (cloudProfile && cloudProfile.email) || "priyanshupadhiyar1501@gmail.com";
 
-      const formData = new FormData(contactForm);
-      try {
-        const res = await fetch("/", {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: new URLSearchParams(formData).toString()
-        });
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name || "Visitor"}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nProject Details:\n${message}`);
+      window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
 
-        if (res.ok) {
-          formFeedback.textContent = "Thanks! Your message has been sent.";
-          contactForm.reset();
-        } else {
-          formFeedback.textContent = "Message ready — works automatically once deployed on Netlify.";
-        }
-      } catch {
-        formFeedback.textContent = "Message ready — works automatically once deployed on Netlify.";
-      }
+      formFeedback.textContent = "Opening your email app to send the message...";
+      contactForm.reset();
     });
   }
 
   // Initial load
-  loadCloudWorks();
+  loadStudioState();
 });

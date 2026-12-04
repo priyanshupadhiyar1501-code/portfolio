@@ -728,10 +728,64 @@ body {
   transition: background var(--transition), color var(--transition), transform var(--transition);
 }
 
-.social-chip:hover {
+.social-chip:hover,
+.social-dropdown.is-open .social-chip--dropdown {
   background: #ffffff;
   color: #050505;
   transform: translateY(-2px);
+}
+
+.social-chip--dropdown {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.social-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.social-dropdown-menu {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 0.55rem);
+  min-width: 220px;
+  padding: 0.4rem;
+  border-radius: 16px;
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+  z-index: 25;
+}
+
+.social-dropdown.is-open .social-dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.social-dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.9rem;
+  border-radius: 12px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: background var(--transition), color var(--transition);
+}
+
+.social-dropdown-item:hover {
+  background: #ffffff;
+  color: #050505;
 }
 
 .contact-form {
